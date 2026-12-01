@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-utn-50: #eff4ff;
+  --color-utn-100: #dbe6fe;
+  --color-utn-600: #2547a8;
+  --color-utn-700: #1e3a8a;
+  --color-utn-800: #172e6e;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #f4f6fa;
+  color: #0f172a;
+}
+
+/* Las fórmulas en bloque largas se desplazan en lugar de romper el diseño en el celular */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* En pantallas angostas las fórmulas se achican un poco para que entren sin desplazarse */
+@media (max-width: 480px) {
+  .katex-display > .katex {
+    font-size: clamp(0.78em, 3.4vw, 1.21em);
+  }
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .chevron {
+  transform: rotate(90deg);
+}
+
+@keyframes preview-touch {
+  0%, 18%, 100% { transform: translate(8px, 8px); }
+  38%, 64% { transform: translate(0, 0); }
+}
+@keyframes preview-ripple {
+  0%, 18% { opacity: 0; transform: scale(.55); }
+  38% { opacity: .9; transform: scale(1); }
+  65%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes preview-charge {
+  0%, 10% { transform: scaleX(.05); }
+  58% { transform: scaleX(1); }
+  68%, 100% { transform: scaleX(.05); }
+}
+@keyframes preview-flash {
+  0%, 57%, 63%, 100% { opacity: .2; }
+  59%, 61% { opacity: 1; }
+}
+@keyframes preview-rays {
+  0%, 54%, 66%, 100% { opacity: .15; }
+  58%, 62% { opacity: 1; }
+}
+@keyframes preview-current {
+  to { stroke-dashoffset: -72; }
+}
+@keyframes preview-branches {
+  to { stroke-dashoffset: -36; }
+}
+@keyframes preview-toner {
+  0%, 12% { opacity: 0; transform: translateX(-10px); }
+  22%, 72% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(20px); }
+}
+@keyframes preview-laser {
+  0%, 100% { transform: translateX(-28px); }
+  50% { transform: translateX(45px); }
+}
+@keyframes preview-drum {
+  to { stroke-dashoffset: -44; }
+}
+@keyframes preview-fade-lamp {
+  0%, 100% { opacity: .3; filter: drop-shadow(0 0 2px #facc15); }
+  50% { opacity: 1; filter: drop-shadow(0 0 12px #facc15); }
+}
+@keyframes preview-led {
+  0%, 100% { filter: drop-shadow(0 0 2px #facc15); fill: #fde68a; }
+  50% { filter: drop-shadow(0 0 12px #facc15); fill: #fef08a; }
+}
+.preview-finger { transform-box: fill-box; transform-origin: center; animation: preview-touch 3.2s ease-in-out infinite; }
+.preview-wave { fill: none; stroke: #7dd3fc; stroke-width: 2; stroke-dasharray: 5 5; transform-origin: center; animation: preview-ripple 3.2s ease-out infinite; }
+.preview-wave-two { animation-delay: .16s; }
+.preview-wave-three { animation-delay: .08s; }
+.preview-wave-four { animation-delay: .24s; }
+.preview-touch-ring { transform-origin: 230px 96px; animation: preview-ripple 3.2s ease-out infinite; }
+.preview-charge { transform-origin: left center; animation: preview-charge 5s ease-in-out infinite; }
+.preview-flash, .preview-flash-dot { animation: preview-flash 5s ease-in-out infinite; }
+.preview-rays { animation: preview-rays 5s ease-in-out infinite; }
+.preview-current { fill: none; stroke: #f97316; stroke-width: 3; stroke-dasharray: 3 18; stroke-linecap: round; animation: preview-current 1.4s linear infinite; }
+.preview-led { animation: preview-led 1.4s ease-in-out infinite; }
+.preview-branch-current { fill: none; stroke: #f97316; stroke-width: 3; stroke-dasharray: 3 16; stroke-linecap: round; animation: preview-branches 1.3s linear infinite; }
+.preview-toner { animation: preview-toner 2.6s ease-in-out infinite; }
+.preview-toner-two { animation-delay: .18s; }
+.preview-toner-three { animation-delay: .36s; }
+.preview-laser { animation: preview-laser 3s ease-in-out infinite; }
+.preview-drum-charge { animation: preview-drum 3s linear infinite; }
+.preview-fade-lamp { animation: preview-fade-lamp 3.4s ease-in-out infinite; }
+.preview-cap-discharge { fill: none; stroke: #f97316; stroke-width: 3; stroke-dasharray: 3 15; stroke-linecap: round; animation: preview-current 1.6s linear infinite; }
+@keyframes res-banda-pulso {
+  0%, 18%, 100% { opacity: .7; }
+  6%, 12% { opacity: 1; filter: drop-shadow(0 0 3px #fbbf24); }
+}
+.res-banda { animation: res-banda-pulso 4s ease-in-out infinite; }
+.res-banda-2 { animation-delay: .6s; }
+.res-banda-3 { animation-delay: 1.2s; }
+.res-banda-4 { animation-delay: 1.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .preview-finger, .preview-wave, .preview-touch-ring, .preview-charge, .preview-flash, .preview-flash-dot, .preview-rays, .preview-current, .preview-led, .preview-branch-current, .preview-toner, .preview-laser, .preview-drum-charge, .preview-fade-lamp, .preview-cap-discharge, .res-banda { animation: none; }
+}
