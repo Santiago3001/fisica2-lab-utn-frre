@@ -70,6 +70,28 @@ export function suscribirDato(clave: string, callback: (valor: unknown) => void)
 }
 
 function combinarInicial(inicial: unknown, remoto: unknown): unknown {
+  if (Array.isArray(inicial) && Array.isArray(remoto)) {
+    // Estos arreglos son de tamaño fijo en el laboratorio (7 niveles y sus tensiones).
+    // Preservar posiciones finales aún vacías evita que una sesión remota las acorte.
+    if (inicial.length > remoto.length && inicial.every((valor) => typeof valor === 'string' || Array.isArray(valor))) {
+      const filas: unknown[] = inicial.slice()
+      for (let i = 0; i < remoto.length; i++) filas[i] = combinarInicial(inicial[i], remoto[i])
+      return filas
+    }
+    return remoto
+  }
+  if (Array.isArray(inicial) && typeof remoto === 'object' && remoto !== null) {
+    const entradas = Object.entries(remoto)
+    if (entradas.length > 0 && entradas.every(([clave]) => /^\d+$/.test(clave))) {
+      const largo = Math.max(inicial.length, ...entradas.map(([clave]) => Number(clave) + 1))
+      const filas = Array.from({ length: largo }, (_, i) => inicial[i])
+      for (const [clave, valor] of entradas) {
+        const indice = Number(clave)
+        filas[indice] = combinarInicial(inicial[indice], valor)
+      }
+      return filas
+    }
+  }
   if (!inicial || !remoto || typeof inicial !== 'object' || typeof remoto !== 'object' || Array.isArray(inicial) || Array.isArray(remoto)) return remoto
   const combinado = { ...(inicial as Record<string, unknown>) }
   for (const [clave, valor] of Object.entries(remoto as Record<string, unknown>)) {

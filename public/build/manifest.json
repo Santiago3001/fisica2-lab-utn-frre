@@ -3,8 +3,8 @@
     "file": "assets/rolldown-runtime-pP25SEvz.js",
     "name": "rolldown-runtime"
   },
-  "_stats-Cex95wNE.js": {
-    "file": "assets/stats-Cex95wNE.js",
+  "_stats-Bfao_OTO.js": {
+    "file": "assets/stats-Bfao_OTO.js",
     "name": "stats",
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
@@ -256,7 +256,7 @@
     "src": "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2"
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-busVsyHh.js",
+    "file": "assets/app-tQ_X8tLB.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -335,40 +335,40 @@
     ]
   },
   "resources/js/src/labs/Lab1.tsx": {
-    "file": "assets/Lab1-D5jUVk-F.js",
+    "file": "assets/Lab1-Cas6zxCU.js",
     "name": "Lab1",
     "src": "resources/js/src/labs/Lab1.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Cex95wNE.js"
+      "_stats-Bfao_OTO.js"
     ]
   },
   "resources/js/src/labs/Lab3.tsx": {
-    "file": "assets/Lab3-BdYgpUay.js",
+    "file": "assets/Lab3-Dg7M92S6.js",
     "name": "Lab3",
     "src": "resources/js/src/labs/Lab3.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Cex95wNE.js"
+      "_stats-Bfao_OTO.js"
     ]
   },
   "resources/js/src/labs/Lab4.tsx": {
-    "file": "assets/Lab4-B5cDHQmc.js",
+    "file": "assets/Lab4-D7o_-qRY.js",
     "name": "Lab4",
     "src": "resources/js/src/labs/Lab4.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Cex95wNE.js"
+      "_stats-Bfao_OTO.js"
     ]
   },
   "resources/js/src/lib/docx.ts": {
-    "file": "assets/docx-CYP1M-7Q.js",
+    "file": "assets/docx-CJ3XJZiF.js",
     "name": "docx",
     "src": "resources/js/src/lib/docx.ts",
     "isDynamicEntry": true,
