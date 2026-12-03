@@ -3,8 +3,8 @@
     "file": "assets/rolldown-runtime-pP25SEvz.js",
     "name": "rolldown-runtime"
   },
-  "_stats-Bfao_OTO.js": {
-    "file": "assets/stats-Bfao_OTO.js",
+  "_stats-BKGp5Cyd.js": {
+    "file": "assets/stats-BKGp5Cyd.js",
     "name": "stats",
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
@@ -256,7 +256,7 @@
     "src": "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2"
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-tQ_X8tLB.js",
+    "file": "assets/app-COOJY2bf.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -269,7 +269,7 @@
       "resources/js/src/labs/Lab4.tsx"
     ],
     "css": [
-      "assets/app-DdFxCbIj.css"
+      "assets/app-B0Ukz7MD.css"
     ],
     "assets": [
       "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
@@ -335,40 +335,40 @@
     ]
   },
   "resources/js/src/labs/Lab1.tsx": {
-    "file": "assets/Lab1-Cas6zxCU.js",
+    "file": "assets/Lab1-V0dQSYKX.js",
     "name": "Lab1",
     "src": "resources/js/src/labs/Lab1.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Bfao_OTO.js"
+      "_stats-BKGp5Cyd.js"
     ]
   },
   "resources/js/src/labs/Lab3.tsx": {
-    "file": "assets/Lab3-Dg7M92S6.js",
+    "file": "assets/Lab3-BWD8w-9T.js",
     "name": "Lab3",
     "src": "resources/js/src/labs/Lab3.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Bfao_OTO.js"
+      "_stats-BKGp5Cyd.js"
     ]
   },
   "resources/js/src/labs/Lab4.tsx": {
-    "file": "assets/Lab4-D7o_-qRY.js",
+    "file": "assets/Lab4-Vk9De_Mc.js",
     "name": "Lab4",
     "src": "resources/js/src/labs/Lab4.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-pP25SEvz.js",
       "resources/js/app.tsx",
-      "_stats-Bfao_OTO.js"
+      "_stats-BKGp5Cyd.js"
     ]
   },
   "resources/js/src/lib/docx.ts": {
-    "file": "assets/docx-CJ3XJZiF.js",
+    "file": "assets/docx-DOFyF4rT.js",
     "name": "docx",
     "src": "resources/js/src/lib/docx.ts",
     "isDynamicEntry": true,

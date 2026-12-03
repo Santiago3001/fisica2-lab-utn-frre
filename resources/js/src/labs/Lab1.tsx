@@ -517,6 +517,8 @@ export default function Lab1() {
               filas={e.campo.filas}
               onChange={(filas) => setE({ ...e, campo: { ...e.campo, filas } })}
               tituloFila="Med."
+              editableFilas
+              minFilas={2}
             />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

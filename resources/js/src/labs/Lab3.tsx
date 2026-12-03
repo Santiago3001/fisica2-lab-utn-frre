@@ -224,8 +224,9 @@ export default function Lab3() {
     () =>
       ENSAYOS.map((en) => {
         const a = analizar(e.ensayos[`${en.config}-${en.proceso}`], en.proceso, nSeries)
-        const ceq = capacidadEquivalente(en.config, c1, c2) // µF
-        const tauTeo = rOhm != null && ceq != null ? rOhm * ceq * 1e-6 : null
+        const ceq = capacidadEquivalente(en.config, c1, c2) // µF, as entered in the form
+        const ceqFaradios = ceq != null ? ceq * 1e-6 : null
+        const tauTeo = rOhm != null && ceqFaradios != null ? rOhm * ceqFaradios : null
         const cExp = a.tau != null && rOhm ? (a.tau / rOhm) * 1e6 : null
         return { ...en, a, ceq, tauTeo, cExp, err: errores(tauTeo, a.tau), desfasaje: avisoDesfasaje(a.tau, tauTeo) }
       }),
@@ -316,6 +317,7 @@ export default function Lab3() {
               <Tex>{'t = \\tau'}</Tex>:
             </p>
             <Tex block>{'V_C(\\tau) = V_0\\left(1 - e^{-1}\\right) \\approx 0{,}63\\,V_0'}</Tex>
+            <p>Si Ceq está expresada en µF, se convierte a faradios antes de calcular: Ceq(F) = Ceq(µF) × 10⁻⁶. Con R en Ω, τ queda expresada en segundos.</p>
             <p>
               <b>Descarga.</b> Sin fuente, <Tex>{'iR + \\frac{Q}{C} = 0'}</Tex>, y con <Tex>{'Q(0) = Q_0'}</Tex>:
             </p>
@@ -352,8 +354,8 @@ export default function Lab3() {
             </ol>
           </Prosa>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Figura src="lab3-circuito-carga.jpg" pie="Fig. 6 · Circuito de carga" />
-            <Figura src="lab3-circuito-descarga.jpg" pie="Fig. 7 · Circuito de descarga" />
+            <Figura src="lab3-circuito-carga.svg" pie="Fig. 6 · Circuito de carga (fuente conectada)" />
+            <Figura src="lab3-circuito-descarga.svg" pie="Fig. 7 · Circuito de descarga (fuente desconectada)" />
           </div>
         </Seccion>
 
@@ -401,6 +403,7 @@ export default function Lab3() {
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Dato label={proceso === 'carga' ? 'V final (asíntota)' : 'V inicial V₀'} valor={`${fmt(actual.a.vRef, 2)} V`} />
             <Dato label="τ teórica = R·Ceq" valor={`${fmt(actual.tauTeo, 2)} s`} />
+            <p className="col-span-full text-xs text-slate-500">Ceq se ingresa en µF y se convierte a F (×10⁻⁶) antes de calcular τ en segundos.</p>
             <Dato label={`τ del gráfico (${proceso === 'carga' ? '63' : '37'} %)`} valor={`${fmt(actual.a.tau, 2)} s`} destacado />
             <Dato label="τ por ajuste logarítmico" valor={`${fmt(actual.a.tauAjuste, 2)} s`} />
             <Dato label="C experimental = τ/R" valor={`${fmt(actual.cExp, 1)} µF`} destacado />

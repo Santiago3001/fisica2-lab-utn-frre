@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+<title id="title">Circuito RC durante la descarga</title><desc id="desc">Capacitor inicialmente cargado que se descarga a través de una resistencia en un lazo cerrado; la fuente está desconectada y el voltímetro mide en paralelo con el capacitor.</desc>
+<rect width="900" height="380" rx="18" fill="#fff"/>
+<g fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 90H190M230 90H250M390 90H620V150M620 230V290H130V90"/>
+<path d="M190 90H230"/><path d="M250 90l13-18 20 36 20-36 20 36 20-36 20 36 20-36 7 18"/>
+<path d="M620 150H580M620 230H580"/><path d="M620 90H780V150M780 230V290H620"/>
+<path d="M580 150H660M580 230H660"/>
+<circle cx="780" cy="190" r="40" fill="#fff"/>
+</g>
+<g fill="#1e293b" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle">
+<text x="320" y="55">R</text><text x="620" y="55">C</text><text x="780" y="200">V</text><text x="130" y="320">Fuente aislada</text><text x="450" y="352" font-size="24">Descarga: el capacitor entrega energía a R</text><text x="210" y="55" font-size="22">S cerrado</text>
+</g></svg>

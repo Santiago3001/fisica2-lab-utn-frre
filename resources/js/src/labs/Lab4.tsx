@@ -98,7 +98,15 @@ function ajusteVI(filas: Fila[], kv: string, factor: number) {
   return { pts, reg, r: reg ? reg.m / factor : null }
 }
 
-function configVI(ajuste: ReturnType<typeof ajusteVI>, titulo: string, unidad: Unidad, ylabel: string, color: string) {
+function convertirAjusteEnAmperes(ajuste: ReturnType<typeof ajusteVI>, factor: number) {
+  return {
+    ...ajuste,
+    pts: ajuste.pts.map((p) => ({ x: p.x * factor, y: p.y })),
+    reg: ajuste.reg ? { ...ajuste.reg, m: ajuste.reg.m / factor } : null,
+  }
+}
+
+function configVI(ajuste: ReturnType<typeof ajusteVI>, titulo: string, unidad: Unidad | 'A', ylabel: string, color: string) {
   const { pts, reg } = ajuste
   const xMax = pts.length ? Math.max(...pts.map((p) => p.x)) * 1.1 : 1
   const recta = reg ? [{ x: 0, y: reg.b }, { x: xMax, y: reg.m * xMax + reg.b }] : []
@@ -181,18 +189,30 @@ export default function Lab4() {
   ]
 
   const armar = (): Informe => {
+    const clavesCorriente = new Set(['i', 'i1', 'i2', 'isum', 'vr1', 'vr2'])
     const tabla = (titulo: string, hoja: string, c: Columna[], filas: Fila[]): Bloque => ({
       tipo: 'tabla',
       titulo,
       hoja,
-      cabecera: c.map((x) => x.label),
-      // Solo las posiciones en las que se cargó algún dato
-      filas: filas.filter((f) => c.some((x) => !x.calc && f[x.key] != null)).map((f) => c.map((x) => f[x.key])),
+      cabecera: c.map((x) => clavesCorriente.has(x.key) ? x.label.replace(/\((?:mA|A)\)/g, '(A)') : x.label),
+      filas: filas
+        .filter((f) => c.some((x) => !x.calc && f[x.key] != null))
+        .map((f) => c.map((x) => {
+          const valor = f[x.key]
+          return clavesCorriente.has(x.key) && valor != null ? valor * factor : valor
+        })),
     })
+    const ajusteOhmEnAmperes = convertirAjusteEnAmperes(ajOhm, factor)
+    const ajusteSerieEnAmperes = convertirAjusteEnAmperes(ajSerie, factor)
+    const ajusteParaleloEnAmperes = convertirAjusteEnAmperes(ajParalelo, factor)
+    const grafOhmInforme = configVI(ajusteOhmEnAmperes, 'Vab en función de I', 'A', 'Vab (V)', COLORES[0])
+    const grafSerieInforme = configVI(ajusteSerieEnAmperes, 'Vac en función de I (serie)', 'A', 'Vac (V)', COLORES[1])
+    const grafParaleloInforme = configVI(ajusteParaleloEnAmperes, 'Vac en función de I (paralelo)', 'A', 'Vac (V)', COLORES[2])
     const bloques: Bloque[] = [
       { tipo: 'titulo', texto: '1. Comprobación de la Ley de Ohm' },
+      { tipo: 'texto', texto: 'Las corrientes se presentan en amperes (A). Si se cargaron en mA, se convierten automáticamente: 1 mA = 0,001 A.' },
       tabla('Tabla 1: Ley de Ohm', 'Ley de Ohm', cols.ohm, ohm),
-      imagenGrafico(grafOhm, 'Gráfico Vab = f(I)'),
+      imagenGrafico(grafOhmInforme, 'Gráfico Vab = f(I)'),
       {
         tipo: 'pares',
         titulo: 'Resultados',
@@ -206,7 +226,7 @@ export default function Lab4() {
       { tipo: 'titulo', texto: '2. Asociación de resistencias en serie' },
       { tipo: 'pares', titulo: 'Resistencias de referencia', filas: [['R1', faltanR ? 'No cargada' : `${fmt(r1Ref, 2)} Ω`], ['R2', faltanR ? 'No cargada' : `${fmt(r2Ref, 2)} Ω`]] },
       tabla('Tabla 2: resistencias en serie', 'Serie', cols.serie, serie),
-      imagenGrafico(grafSerie, 'Gráfico Vac = f(I) — serie'),
+      imagenGrafico(grafSerieInforme, 'Gráfico Vac = f(I) — serie'),
       {
         tipo: 'pares',
         titulo: 'Resistencia equivalente en serie',
@@ -220,7 +240,7 @@ export default function Lab4() {
       { tipo: 'texto', texto: `D) Columna 8 (R1 + R2) comparada con la 9 (Vac/I): ${e.serie.d || '—'}` },
       { tipo: 'titulo', texto: '3. Asociación de resistencias en paralelo' },
       tabla('Tabla 3: resistencias en paralelo', 'Paralelo', colsParalelo, paralelo),
-      imagenGrafico(grafParalelo, 'Gráfico Vac = f(I) — paralelo'),
+      imagenGrafico(grafParaleloInforme, 'Gráfico Vac = f(I) — paralelo'),
       {
         tipo: 'pares',
         titulo: 'Resistencia equivalente en paralelo',
@@ -304,7 +324,7 @@ export default function Lab4() {
 
         <Tarjeta>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-medium text-slate-700">Unidad de las corrientes medidas:</span>
+            <span className="text-sm font-medium text-slate-700">Unidad para cargar las corrientes (el informe las convierte a A):</span>
             <Chips
               opciones={[{ id: 'mA', label: 'miliampere (mA)' }, { id: 'A', label: 'ampere (A)' }]}
               valor={e.unidad}
@@ -323,7 +343,7 @@ export default function Lab4() {
             <Dato label="R por pendiente del ajuste" valor={`${fmt(ajOhm.r, 2)} Ω`} />
             <Dato label="R² del ajuste" valor={fmt(ajOhm.reg?.r2, 5)} />
           </div>
-          <p className="mt-2 text-xs text-slate-500">Si la gráfica es una recta que pasa cerca del origen, se verifica la Ley de Ohm: la pendiente es R.</p>
+          <p className="mt-2 text-xs text-slate-500">Si cargás I en mA, el sistema la convierte a A para calcular R. En el informe, las tablas y los gráficos expresan I en A.</p>
         </Tarjeta>
 
         <Tarjeta titulo="Resistencias R1 y R2">
